@@ -53,15 +53,16 @@ class LinkedQueue:
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
         # HOAN_THIEN
         if self.head is None:
-            raise IndexError("hàng đợi rỗng")
-        else:
-            result = self.head.value
-            self.head = self.head.next
-            if self.head is None:
-                self.tail = None
-        return result
-            
+               raise IndexError("hàng đợi rỗng")
 
+        result = self.head.value
+        self.head = self.head.next
+        self._size -= 1
+
+        if self.head is None:
+            self.tail = None
+
+        return result
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
         # HOAN_THIEN
